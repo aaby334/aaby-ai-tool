@@ -27,20 +27,32 @@ export async function askGemini({ system, parts, schema }) {
   });
   const models = [...new Set([GEMINI_MODEL || DEFAULT_MODEL, ...FALLBACK_MODELS])];
   let r, json;
+  const deadline = Date.now() + 55000;
   for (const model of models) {
-    r = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "x-goog-api-key": GEMINI_API_KEY },
-        signal: AbortSignal.timeout(50000),
-        body,
-      }
-    );
+    const budget = deadline - Date.now();
+    if (budget < 8000) break;
+    try {
+      r = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "x-goog-api-key": GEMINI_API_KEY },
+          signal: AbortSignal.timeout(Math.min(25000, budget)),
+          body,
+        }
+      );
+    } catch (e) {
+      console.error("Gemini timeout/network", model, e?.name);
+      r = null;
+      continue;
+    }
     json = await r.json();
     if (r.ok) break;
     console.error("Gemini error", model, r.status, json?.error?.message);
     if (![429, 500, 503].includes(r.status)) break;
+  }
+  if (!r) {
+    throw new HttpError(504, "Gemini kelamaan merespons. Coba lagi, atau pakai foto yang lebih kecil.");
   }
   if (!r.ok) {
     throw new HttpError(502, r.status === 429
