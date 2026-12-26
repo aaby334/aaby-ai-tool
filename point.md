@@ -21,5 +21,5 @@ Unggah file ini beserta `aaby-ai-tool.zip`, lalu tulis: "Lanjutkan proyek ini se
 
 ## Status
 - [x] Kode selesai, diuji dengan jawaban AI tiruan
-- [ ] Deploy (pengguna), lalu uji dengan API key asli
-- [ ] Jika update dari versi lama: hapus wajah.html, desain.html, design.js, api/design.js di GitHub
+- [x] Deploy ke Vercel (aaby-aitool.vercel.app), terhubung GitHub aaby334/aaby-ai-tool, GEMINI_API_KEY terpasang
+- [x] File lama (wajah.html, desain.html, design.js, api/design.js) dihapus dari GitHub; project Vercel lama "miripa" dihapus
