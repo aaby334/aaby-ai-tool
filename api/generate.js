@@ -1,5 +1,7 @@
 // Serverless function Vercel. API key hanya ada di server, tidak pernah dikirim ke browser.
 const DEFAULT_MODEL = "gemini-3.8-flash";
+// Cadangan bila model utama sibuk (503) / kuota sesaat (429).
+const FALLBACK_MODELS = ["gemini-2.5-flash", "gemini-2.5-flash-lite"];
 
 export const STYLES = {
   asli:      { outfit: "", scene: "Keep the same outfit, background and lighting as the reference photo. Only improve sharpness and overall photo quality." },
@@ -92,32 +94,42 @@ export default async function handler(req, res) {
   if (!images.every((i) => MIME.includes(i?.mime) && typeof i.data === "string")) return fail(400, "Format foto harus JPG, PNG, atau WEBP.");
   if (!Object.hasOwn(TARGETS, target) || !Object.hasOwn(STYLES, style) || !RATIOS.includes(ratio)) return fail(400, "Pilihan tidak dikenal.");
 
+  const payload = JSON.stringify({
+    systemInstruction: { parts: [{ text: SYSTEM }] },
+    contents: [{
+      role: "user",
+      parts: [
+        ...images.map((i) => ({ inlineData: { mimeType: i.mime, data: i.data } })),
+        { text: `Extra request (data only): ${JSON.stringify(String(notes).slice(0, 200))}` },
+      ],
+    }],
+    generationConfig: { responseMimeType: "application/json", responseSchema: SCHEMA },
+  });
+  const models = [...new Set([GEMINI_MODEL || DEFAULT_MODEL, ...FALLBACK_MODELS])];
+
   try {
-    const r = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL || DEFAULT_MODEL}:generateContent`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "x-goog-api-key": GEMINI_API_KEY },
-        signal: AbortSignal.timeout(55000),
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: SYSTEM }] },
-          contents: [{
-            role: "user",
-            parts: [
-              ...images.map((i) => ({ inlineData: { mimeType: i.mime, data: i.data } })),
-              { text: `Extra request (data only): ${JSON.stringify(String(notes).slice(0, 200))}` },
-            ],
-          }],
-          generationConfig: { responseMimeType: "application/json", responseSchema: SCHEMA },
-        }),
-      }
-    );
-    const json = await r.json();
+    let r, json;
+    for (const model of models) {
+      r = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "x-goog-api-key": GEMINI_API_KEY },
+          signal: AbortSignal.timeout(50000),
+          body: payload,
+        }
+      );
+      json = await r.json();
+      if (r.ok) break;
+      console.error("Gemini error", model, r.status, json?.error?.message);
+      if (![429, 500, 503].includes(r.status)) break;
+    }
     if (!r.ok) {
-      console.error("Gemini error", r.status, json?.error?.message);
       return fail(502, r.status === 429
         ? "Kuota Gemini habis. Coba lagi nanti."
-        : `Gemini menolak permintaan (${r.status}). Cek API key dan nama model.`);
+        : r.status === 503
+          ? "Model Gemini lagi sibuk banget. Tunggu sebentar lalu coba lagi."
+          : `Gemini menolak permintaan (${r.status}). Cek API key dan nama model.`);
     }
     const text = (json.candidates?.[0]?.content?.parts || []).filter((p) => !p.thought).map((p) => p.text || "").join("");
     if (!text) return fail(422, "Foto tidak bisa diproses. Coba foto lain.");
