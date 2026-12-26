@@ -49,7 +49,7 @@ export async function askGemini({ system, parts, schema }) {
     json = await r.json();
     if (r.ok) break;
     console.error("Gemini error", model, r.status, json?.error?.message);
-    if (![429, 500, 503].includes(r.status)) break;
+    if (![404, 429, 500, 503].includes(r.status)) break;
   }
   if (!r) {
     throw new HttpError(504, "Gemini kelamaan merespons. Coba lagi, atau pakai foto yang lebih kecil.");
