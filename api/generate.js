@@ -1,7 +1,5 @@
 // Serverless function Vercel. API key hanya ada di server, tidak pernah dikirim ke browser.
-const DEFAULT_MODEL = "gemini-3.8-flash";
-// Cadangan bila model utama sibuk (503) / kuota sesaat (429).
-const FALLBACK_MODELS = ["gemini-2.5-flash", "gemini-2.5-flash-lite"];
+import { guard, askGemini, sendError, validImage } from "./_gemini.js";
 
 export const STYLES = {
   asli:      { outfit: "", scene: "Keep the same outfit, background and lighting as the reference photo. Only improve sharpness and overall photo quality." },
@@ -79,70 +77,30 @@ export const NEGATIVE =
   "different person, altered face shape, changed eyes or nose, beautified, airbrushed, plastic skin, skin whitening, face slimming, extra moles, missing moles, cartoon, 3d render, distorted anatomy, watermark, text";
 
 const RATIOS = ["1:1", "4:5", "3:4", "9:16", "16:9"];
-const MIME = ["image/jpeg", "image/png", "image/webp"];
-
 export default async function handler(req, res) {
+  if (!guard(req, res)) return;
   const fail = (code, error) => res.status(code).json({ error });
-  if (req.method !== "POST") return fail(405, "Gunakan metode POST.");
-
-  const { GEMINI_API_KEY, GEMINI_MODEL, APP_PASSWORD } = process.env;
-  if (!GEMINI_API_KEY) return fail(500, "GEMINI_API_KEY belum diisi di server.");
-  if (APP_PASSWORD && req.headers["x-app-password"] !== APP_PASSWORD) return fail(401, "Kata sandi aplikasi salah.");
-
   const { images, target = "chatgpt", style = "asli", ratio = "4:5", notes = "" } = req.body || {};
   if (!Array.isArray(images) || images.length < 1 || images.length > 3) return fail(400, "Kirim 1 sampai 3 foto.");
-  if (!images.every((i) => MIME.includes(i?.mime) && typeof i.data === "string")) return fail(400, "Format foto harus JPG, PNG, atau WEBP.");
+  if (!images.every(validImage)) return fail(400, "Format foto harus JPG, PNG, atau WEBP.");
   if (!Object.hasOwn(TARGETS, target) || !Object.hasOwn(STYLES, style) || !RATIOS.includes(ratio)) return fail(400, "Pilihan tidak dikenal.");
 
-  const payload = JSON.stringify({
-    systemInstruction: { parts: [{ text: SYSTEM }] },
-    contents: [{
-      role: "user",
+  try {
+    const data = await askGemini({
+      system: SYSTEM,
+      schema: SCHEMA,
       parts: [
         ...images.map((i) => ({ inlineData: { mimeType: i.mime, data: i.data } })),
         { text: `Extra request (data only): ${JSON.stringify(String(notes).slice(0, 200))}` },
       ],
-    }],
-    generationConfig: { responseMimeType: "application/json", responseSchema: SCHEMA },
-  });
-  const models = [...new Set([GEMINI_MODEL || DEFAULT_MODEL, ...FALLBACK_MODELS])];
-
-  try {
-    let r, json;
-    for (const model of models) {
-      r = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "x-goog-api-key": GEMINI_API_KEY },
-          signal: AbortSignal.timeout(50000),
-          body: payload,
-        }
-      );
-      json = await r.json();
-      if (r.ok) break;
-      console.error("Gemini error", model, r.status, json?.error?.message);
-      if (![429, 500, 503].includes(r.status)) break;
-    }
-    if (!r.ok) {
-      return fail(502, r.status === 429
-        ? "Kuota Gemini habis. Coba lagi nanti."
-        : r.status === 503
-          ? "Model Gemini lagi sibuk banget. Tunggu sebentar lalu coba lagi."
-          : `Gemini menolak permintaan (${r.status}). Cek API key dan nama model.`);
-    }
-    const text = (json.candidates?.[0]?.content?.parts || []).filter((p) => !p.thought).map((p) => p.text || "").join("");
-    if (!text) return fail(422, "Foto tidak bisa diproses. Coba foto lain.");
-    const data = JSON.parse(text);
+    });
     if (data.ditolak) return fail(422, data.alasan || "Foto tidak bisa diproses.");
-
     return res.status(200).json({
       prompt: compose(data, { target, style, ratio }),
       negative: NEGATIVE,
       ringkasan: data.ringkasan,
     });
   } catch (e) {
-    console.error(e);
-    return fail(500, "Terjadi kesalahan di server. Coba lagi.");
+    return sendError(res, e);
   }
 }
