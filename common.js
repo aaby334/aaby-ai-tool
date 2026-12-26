@@ -15,9 +15,9 @@ async function shrink(file, max, quality) {
 }
 
 // Unggah gambar: klik/seret, placeholder skeleton saat diproses, pratinjau bisa dihapus.
-function uploader({ max, size, quality }) {
+function uploader({ max, size, quality, input = "file", zone = "drop", list = "thumbs", onChange = () => {} }) {
   const photos = [];
-  const render = () => $("thumbs").replaceChildren(...photos.map((url, i) => {
+  const render = () => (onChange(photos), $(list).replaceChildren(...photos.map((url, i) => {
     const b = document.createElement("button");
     b.type = "button";
     b.setAttribute("aria-label", `Hapus gambar ${i + 1}`);
@@ -29,7 +29,7 @@ function uploader({ max, size, quality }) {
     b.append(img, x);
     b.onclick = () => { photos.splice(i, 1); render(); };
     return b;
-  }));
+  })));
   let queue = Promise.resolve();
   const add = (files) => (queue = queue.then(async () => {
     $("status").textContent = "";
@@ -38,14 +38,14 @@ function uploader({ max, size, quality }) {
       if (photos.length >= max) { $("status").textContent = `Maksimal ${max} gambar.`; break; }
       const sk = document.createElement("div");
       sk.className = "sk thumb";
-      $("thumbs").append(sk);
+      $(list).append(sk);
       try { photos.push(await shrink(f, size, quality)); }
       catch { $("status").textContent = `${f.name} tidak bisa dibaca. Gunakan JPG, PNG, atau WEBP.`; }
       render();
     }
   }));
-  $("file").onchange = (e) => { add([...e.target.files]); e.target.value = ""; };
-  const drop = $("drop");
+  $(input).onchange = (e) => { add([...e.target.files]); e.target.value = ""; };
+  const drop = $(zone);
   drop.ondragover = (e) => { e.preventDefault(); drop.classList.add("over"); };
   drop.ondragleave = () => drop.classList.remove("over");
   drop.ondrop = (e) => { e.preventDefault(); drop.classList.remove("over"); add([...e.dataTransfer.files]); };
