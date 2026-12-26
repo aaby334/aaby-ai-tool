@@ -1,6 +1,6 @@
 // Dipakai bersama oleh semua endpoint (file berawalan _ tidak menjadi endpoint di Vercel).
 const DEFAULT_MODEL = "gemini-3.8-flash";
-// Cadangan bila model utama sibuk (503) / kuota sesaat (429).
+// Cadangan bila model utama sibuk (503) / kuota sesaat (429) / pensiun (404).
 const FALLBACK_MODELS = ["gemini-3.5-flash-lite", "gemini-flash-lite-latest"];
 export const MIME = ["image/jpeg", "image/png", "image/webp"];
 export const validImage = (i) => MIME.includes(i?.mime) && typeof i.data === "string";

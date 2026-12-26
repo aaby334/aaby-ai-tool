@@ -1,31 +1,60 @@
-const faces = uploader({ max: 3, size: 1280, quality: 0.9 });
+const faces = uploader({ max: 5, size: 2000, quality: 0.88 });
 const designs = uploader({
   max: 1, size: 1600, quality: 0.85, input: "designFile", zone: "designDrop", list: "designThumbs",
   // Jika ada contoh desain, gaya diambil dari gambar itu.
   onChange: (p) => {
-    $("style").disabled = p.length > 0;
-    $("style").previousElementSibling.textContent = p.length ? "Gaya (ikut desain)" : "Gaya";
+    $("styleSet").disabled = p.length > 0;
+    $("styleLabel").textContent = p.length ? "Gaya (ikut contoh desain)" : "Gaya";
   },
 });
+
+// Potong wajah yang terdeteksi dari foto asli untuk ditampilkan.
+function crop(url, box) {
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = 128;
+  const img = new Image();
+  img.onload = () => {
+    const [y1, x1, y2, x2] = box.map((v, i) => (v / 1000) * (i % 2 ? img.width : img.height));
+    const s = Math.min(Math.max(x2 - x1, y2 - y1) * 1.4, img.width, img.height);
+    const x = Math.min(Math.max((x1 + x2 - s) / 2, 0), img.width - s);
+    const y = Math.min(Math.max((y1 + y2 - s) / 2, 0), img.height - s);
+    canvas.getContext("2d").drawImage(img, x, y, s, s, 0, 0, 128, 128);
+  };
+  img.src = url;
+  return canvas;
+}
 
 $("buat").onsubmit = (e) => {
   e.preventDefault();
   const status = $("status");
   if (!faces.length && !designs.length) return (status.textContent = "Unggah foto wajah atau gambar desain dulu.");
   if (faces.length && !$("consent").checked) return (status.textContent = "Centang persetujuan foto dulu.");
-  const hasFace = faces.length > 0, hasDesign = designs.length > 0;
+  const sent = [...faces];
+  const hasDesign = designs.length > 0;
+  const pick = e.target.elements;
   submit("/api/generate", {
-    images: faces.map(toImage),
+    images: sent.map(toImage),
     design: hasDesign ? toImage(designs[0]) : null,
-    target: $("target").value, style: $("style").value,
-    ratio: $("ratio").value, notes: $("notes").value,
+    target: pick.target.value, style: pick.style.value,
+    ratio: pick.ratio.value, notes: $("notes").value,
   }, (data) => {
+    const n = data.orang.length;
+    $("count").textContent = n ? `${n} orang terdeteksi` : "Prompt desain";
     $("prompt").value = data.prompt;
-    $("negative").value = data.negative;
     $("summary").textContent = data.ringkasan;
-    $("attach").textContent = hasFace
-      ? "lampirkan juga foto wajah aslimu saat memakai prompt ini. Teks saja tidak bisa meniru wajah secara akurat." +
-        (hasDesign ? " Gambar desain tidak perlu dilampirkan." : "")
+    $("people").replaceChildren(...data.orang.map((p, i) => {
+      const li = document.createElement("li");
+      const text = document.createElement("span");
+      const name = document.createElement("b");
+      name.textContent = `Orang ${i + 1} (foto ${p.foto}). `;
+      text.append(name, p.ringkasan);
+      li.append(p.box ? crop(sent[p.foto - 1], p.box) : document.createElement("i"), text);
+      return li;
+    }));
+    $("attach").textContent = n
+      ? (sent.length > 1 ? "lampirkan juga semua foto wajah dengan urutan yang sama" : "lampirkan juga foto aslinya") +
+        " saat memakai prompt ini. Teks saja tidak bisa meniru wajah secara akurat." +
+        (n > 1 ? " Untuk 2 orang atau lebih, periksa tiap wajah karena AI lebih mudah tertukar." : "")
       : "kemiripan desain lebih tinggi jika gambar contohnya juga kamu lampirkan sebagai referensi gaya.";
     $("colors").replaceChildren(...data.warna.map((hex) => {
       const b = document.createElement("button");
@@ -41,5 +70,8 @@ $("buat").onsubmit = (e) => {
       };
       return b;
     }));
-  }, hasDesign ? "Menganalisis gambar…" : "Menganalisis wajah…");
+  }, "Mendeteksi wajah dan menyusun prompt…");
 };
+
+// Hapus pesan error begitu pengguna mengubah isian.
+$("buat").addEventListener("change", () => { if (!$("go").disabled) $("status").textContent = ""; });

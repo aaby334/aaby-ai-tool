@@ -2,40 +2,72 @@
 <html lang="id">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Aaby Ai Tool · Prompt AI dari foto dan desain</title>
-  <meta name="description" content="Ubah foto menjadi prompt AI yang mengunci identitas wajah.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#121212">
+  <title>Aaby Ai Tool · Prompt AI yang lebih mirip</title>
+  <meta name="description" content="Buat prompt AI yang menjaga kemiripan wajah, untuk satu orang atau lebih.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="nav wrap">
-    <a class="brand" href="index.html">Aaby Ai Tool</a>
-    <nav aria-label="Utama"><a href="index.html" aria-current="page">Beranda</a><a href="tool.html">Buat Prompt</a></nav>
+  <header class="dark hero">
+    <div class="wrap nav">
+      <a class="brand" href="index.html">aaby<span>.</span></a>
+      <nav aria-label="Utama"><a href="index.html" aria-current="page">Beranda</a><a href="tool.html">Buat Prompt</a></nav>
+      <a class="btn ghost" href="tool.html">Mulai</a>
+    </div>
+    <div class="wrap hero-top">
+      <h1>Aaby Ai Tool,<br>prompt yang mirip</h1>
+      <div>
+        <p>Unggah foto satu orang atau lebih, tambahkan contoh desain, dan dapatkan satu prompt siap tempel.</p>
+        <div class="actions">
+          <a class="btn lime" href="tool.html">Buat Prompt</a>
+          <a class="round" href="#cara" aria-label="Lihat cara pakai">↓</a>
+        </div>
+      </div>
+    </div>
+    <div class="fan" aria-hidden="true">
+      <div class="tile t1"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 18V10a4 4 0 0 1 4-4h8M46 6h8a4 4 0 0 1 4 4v8M58 46v8a4 4 0 0 1-4 4h-8M18 58h-8a4 4 0 0 1-4-4v-8"/><circle cx="32" cy="27" r="10"/><path d="M17 50c3-9 27-9 30 0"/></svg><b>Wajah 2</b></div>
+      <div class="tile t2"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 18V10a4 4 0 0 1 4-4h8M46 6h8a4 4 0 0 1 4 4v8M58 46v8a4 4 0 0 1-4 4h-8M18 58h-8a4 4 0 0 1-4-4v-8"/><circle cx="32" cy="27" r="10"/><path d="M17 50c3-9 27-9 30 0"/></svg><b>Wajah 1</b></div>
+      <div class="tile t3"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="48" height="48" rx="8"/><circle cx="23" cy="23" r="5"/><path d="M8 46l15-13 11 10 9-8 13 12"/></svg><b>Desain</b></div>
+    </div>
+    <a class="badge" href="tool.html" aria-label="Mulai buat prompt">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><path id="ring" d="M60 60m-42 0a42 42 0 1 1 84 0a42 42 0 1 1-84 0" fill="none"/><text><textPath href="#ring" textLength="262">MULAI SEKARANG • MULAI SEKARANG •</textPath></text></svg>
+      <span>▶</span>
+    </a>
   </header>
 
   <main>
-    <section class="hero">
-      <div class="glow" aria-hidden="true"></div>
-      <p class="serif">Wajahmu, tetap wajahmu.</p>
-      <h1>Prompt Cerdas,<br>Wajah Lebih Mirip</h1>
-      <p class="lead">Unggah foto wajah dan contoh desain, dapatkan satu prompt agar hasil AI mendekati keduanya.</p>
-      <a class="pill" href="tool.html">Buat prompt <span aria-hidden="true">→</span></a>
-    </section>
-    <section id="fitur" class="wrap section">
-      <div class="split">
-        <h2 class="big">Dirancang agar hasilmu tetap <span class="serif">mirip aslinya</span></h2>
-        <p>Prompt disusun untuk menahan kebiasaan AI yang suka mempercantik, meniruskan, atau mengubah wajah.</p>
+    <section class="wrap block two" data-no="01">
+      <div>
+        <p class="eyebrow">Fitur</p>
+        <h2>Fitur utama untuk hasil yang lebih mirip</h2>
+        <p class="muted">Setiap wajah dicatat terpisah agar AI tidak mencampur ciri satu orang dengan yang lain.</p>
+        <div class="actions"><a class="btn black" href="tool.html">Coba sekarang</a><a class="text" href="#cara">Cara pakai</a></div>
       </div>
-      <div class="cols">
-        <article><h3>Kunci Identitas</h3><p>Instruksi prioritas tertinggi agar bentuk wajah, mata, hidung, dan bibir mengikuti foto.</p></article>
-        <article><h3>Detail Ciri Khas</h3><p>Tahi lalat, asimetri, garis rambut, dan tekstur kulit ikut dicatat.</p></article>
-        <article><h3>Siap Tempel</h3><p>Disesuaikan untuk ChatGPT, Gemini, Midjourney, atau Flux, atau tiru gaya dari gambar desainmu.</p></article>
+      <div class="features">
+        <article><h3>Kunci Identitas</h3><i>◎</i><p>Bentuk wajah, mata, hidung, dan bibir mengikuti foto.</p></article>
+        <article class="on"><h3>Multi Wajah</h3><svg viewBox="0 0 120 40" aria-hidden="true"><path d="M4 32C20 32 22 10 38 12s18 22 34 18 16-24 30-22 10 14 14 16"/></svg><p>Deteksi 2 sampai 6 orang sekaligus.</p></article>
+        <article><h3>Tiru Desain</h3><i>✦</i><p>Komposisi, warna, dan cahaya dari gambar contoh.</p></article>
+        <article><h3>Siap Tempel</h3><i>♡</i><p>Untuk ChatGPT, Gemini, atau Midjourney.</p></article>
       </div>
     </section>
 
+    <section id="cara" class="wrap block" data-no="02">
+      <p class="eyebrow">Cara pakai</p>
+      <div class="two">
+        <h2>Tiga langkah saja</h2>
+        <p class="muted">Lampirkan juga foto asli saat memakai prompt. Teks saja tidak cukup untuk meniru wajah.</p>
+      </div>
+      <ol class="steps">
+        <li><b>1</b><span>Unggah foto wajah, boleh foto bersama atau foto terpisah.</span></li>
+        <li><b>2</b><span>Tambahkan gambar desain kalau ingin meniru gayanya.</span></li>
+        <li class="on"><b>3</b><span>Salin prompt, tempel di AI gambar bersama fotonya.</span></li>
+      </ol>
+    </section>
   </main>
+  <footer class="wrap">Aaby Ai Tool · Foto dianalisis oleh Google Gemini dan tidak disimpan aplikasi ini.</footer>
 </body>
 </html>

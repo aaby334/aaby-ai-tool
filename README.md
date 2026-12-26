@@ -1,5 +1,6 @@
 # Aaby Ai Tool
-Satu prompt dari foto wajah dan/atau contoh desain.
+Satu prompt dari foto wajah (1 sampai 6 orang) dan/atau contoh desain.
+Tujuan: ChatGPT, Gemini, Midjourney.
 
 ## Halaman
 - Beranda: index.html

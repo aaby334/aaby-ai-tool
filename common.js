@@ -3,15 +3,21 @@ const $ = (id) => document.getElementById(id);
 // Perkecil gambar di browser supaya kiriman tetap di bawah batas Vercel (4,5 MB).
 async function shrink(file, max, quality) {
   const bmp = await createImageBitmap(file, { imageOrientation: "from-image" });
-  const scale = Math.min(1, max / Math.max(bmp.width, bmp.height));
   const canvas = document.createElement("canvas");
-  canvas.width = Math.round(bmp.width * scale);
-  canvas.height = Math.round(bmp.height * scale);
   const ctx = canvas.getContext("2d");
-  ctx.fillStyle = "#fff";
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.drawImage(bmp, 0, 0, canvas.width, canvas.height);
-  return canvas.toDataURL("image/jpeg", quality);
+  let side = max, q = quality, url;
+  do {
+    const scale = Math.min(1, side / Math.max(bmp.width, bmp.height));
+    canvas.width = Math.round(bmp.width * scale);
+    canvas.height = Math.round(bmp.height * scale);
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(bmp, 0, 0, canvas.width, canvas.height);
+    url = canvas.toDataURL("image/jpeg", q);
+    side *= 0.85;
+    q = Math.max(0.7, q - 0.04);
+  } while (url.length > 600000 && side > 600); // 6 gambar tetap muat di batas Vercel
+  return url;
 }
 
 // Unggah gambar: klik/seret, placeholder skeleton saat diproses, pratinjau bisa dihapus.
@@ -59,6 +65,7 @@ async function submit(path, body, show, loading) {
   const status = $("status");
   $("go").disabled = true;
   $("result").hidden = true;
+  $("empty").hidden = true;
   $("skeleton").hidden = false;
   $("skeleton").scrollIntoView({ block: "nearest" });
   status.textContent = loading;
@@ -78,6 +85,7 @@ async function submit(path, body, show, loading) {
     status.textContent = "";
   } catch (err) {
     status.textContent = err.message;
+    $("empty").hidden = false;
     status.scrollIntoView({ block: "center" });
   } finally {
     $("skeleton").hidden = true;
