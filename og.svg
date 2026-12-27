@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#201e1f"/>
+  <rect x="70" y="150" width="340" height="64" rx="18" fill="#54c6eb"/>
+  <rect x="70" y="196" width="1060" height="364" rx="28" fill="#54c6eb"/>
+  <text x="100" y="194" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="30" font-weight="800" fill="#201e1f">folder prompt</text>
+  <text x="70" y="110" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="54" font-weight="800" fill="#ffffff">aaby<tspan fill="#54c6eb">.</tspan></text>
+  <text x="110" y="300" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="64" font-weight="800" fill="#201e1f">Generate prompt AI</text>
+  <text x="110" y="378" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="64" font-weight="800" fill="#201e1f">dari foto wajah</text>
+  <text x="110" y="452" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="32" font-weight="600" fill="#201e1f">Tetap mirip orang aslinya. Maks 5 foto, hingga 6 orang.</text>
+  <text x="110" y="512" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="28" font-weight="700" fill="#201e1f">aaby-aitool.vercel.app</text>
+</svg>

@@ -3,26 +3,57 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#121212">
-  <title>Buat Prompt · Aaby Ai Tool</title>
-  <meta name="description" content="Buat prompt AI yang menjaga kemiripan wajah, untuk satu orang atau lebih.">
+  <meta name="theme-color" content="#201e1f">
+  <title>Buat Prompt AI dari Foto Wajah | Aaby Ai Tool</title>
+  <meta name="description" content="Unggah foto wajah atau contoh desain, atur gaya dan rasio, lalu generate prompt AI siap tempel untuk ChatGPT, Gemini, atau Midjourney.">
+  <link rel="canonical" href="https://aaby-aitool.vercel.app/tool.html">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:site_name" content="Aaby Ai Tool">
+  <meta property="og:title" content="Buat Prompt AI dari Foto Wajah | Aaby Ai Tool">
+  <meta property="og:description" content="Unggah foto wajah atau contoh desain, lalu generate prompt siap tempel. Maks 5 foto, hingga 6 orang.">
+  <meta property="og:url" content="https://aaby-aitool.vercel.app/tool.html">
+  <meta property="og:image" content="https://aaby-aitool.vercel.app/og.svg">
+  <meta property="og:image:type" content="image/svg+xml">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Aaby Ai Tool, generate prompt AI dari foto wajah">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Buat Prompt AI dari Foto Wajah | Aaby Ai Tool">
+  <meta name="twitter:description" content="Unggah foto wajah atau contoh desain, lalu generate prompt siap tempel. Maks 5 foto, hingga 6 orang.">
+  <meta name="twitter:image" content="https://aaby-aitool.vercel.app/og.svg">
+  <meta name="twitter:image:alt" content="Aaby Ai Tool, generate prompt AI dari foto wajah">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Aaby Ai Tool",
+    "url": "https://aaby-aitool.vercel.app/tool.html",
+    "applicationCategory": "DesignApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "id",
+    "description": "Buat prompt AI dari foto wajah atau contoh desain untuk ChatGPT, Gemini, atau Midjourney.",
+    "image": "https://aaby-aitool.vercel.app/og.svg"
+  }
+  </script>
 </head>
 <body>
-  <header class="dark compact">
-    <div class="wrap nav">
-      <a class="brand" href="index.html">aaby<span>.</span></a>
-      <nav aria-label="Utama"><a href="index.html">Beranda</a><a href="tool.html" aria-current="page">Buat Prompt</a></nav>
-      <a class="btn ghost" href="index.html">Kembali</a>
-    </div>
-    <div class="wrap title">
-      <h1>Buat Prompt</h1>
-      <p>Foto wajah, gambar desain, atau keduanya. Hasilnya satu prompt.</p>
-    </div>
+  <header class="wrap nav">
+    <a class="brand" href="index.html">aaby<span>.</span></a>
+    <nav aria-label="Utama"><a href="index.html">Beranda</a><a href="tool.html" aria-current="page">Buat Prompt</a></nav>
+    <a class="btn dark small" href="index.html">Kembali</a>
   </header>
+
+  <div class="wrap page-title">
+    <h1>Buat prompt dari foto wajahmu</h1>
+    <p>Foto wajah, contoh desain, atau dua-duanya sekalian. Hasilnya satu prompt siap salin.</p>
+  </div>
 
   <main class="wrap workspace">
     <form id="buat" novalidate>
@@ -30,7 +61,7 @@
         <h2><i>1</i> Foto wajah</h2>
         <label id="drop" class="drop">
             <input id="file" type="file" accept="image/jpeg,image/png,image/webp" multiple>
-            <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 18V10a4 4 0 0 1 4-4h8M46 6h8a4 4 0 0 1 4 4v8M58 46v8a4 4 0 0 1-4 4h-8M18 58h-8a4 4 0 0 1-4-4v-8"/><circle cx="32" cy="27" r="10"/><path d="M17 50c3-9 27-9 30 0"/></svg><strong>Pilih atau seret foto</strong><small>Maks. 5 foto, hingga 6 orang</small>
+            <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 18V10a4 4 0 0 1 4-4h8M46 6h8a4 4 0 0 1 4 4v8M58 46v8a4 4 0 0 1-4 4h-8M18 58h-8a4 4 0 0 1-4-4v-8"/><circle cx="32" cy="27" r="10"/><path d="M17 50c3-9 27-9 30 0"/></svg><strong>Pilih atau seret foto ke sini</strong><small>Maks. 5 foto, hingga 6 orang. JPG, PNG, atau WEBP.</small>
           </label>
         <div id="thumbs" class="thumbs"></div>
       </section>
@@ -38,7 +69,7 @@
         <h2><i>2</i> Contoh desain <em>opsional</em></h2>
         <label id="designDrop" class="drop">
             <input id="designFile" type="file" accept="image/jpeg,image/png,image/webp">
-            <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="48" height="48" rx="8"/><circle cx="23" cy="23" r="5"/><path d="M8 46l15-13 11 10 9-8 13 12"/></svg><strong>Pilih atau seret gambar</strong><small>Poster, gaya foto, atau desain</small>
+            <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="48" height="48" rx="8"/><circle cx="23" cy="23" r="5"/><path d="M8 46l15-13 11 10 9-8 13 12"/></svg><strong>Pilih atau seret gambar ke sini</strong><small>Poster, gaya foto, atau desain yang mau ditiru.</small>
           </label>
         <div id="designThumbs" class="thumbs"></div>
       </section>
@@ -53,15 +84,15 @@
       </section>
       <div class="dock">
         <p id="status" role="status"></p>
-        <button class="btn lime wide" id="go">Generate prompt →</button>
+        <button class="btn primary wide" id="go">Generate prompt</button>
       </div>
     </form>
 
     <div class="output">
       <section id="empty" class="panel empty">
         <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 18V10a4 4 0 0 1 4-4h8M46 6h8a4 4 0 0 1 4 4v8M58 46v8a4 4 0 0 1-4 4h-8M18 58h-8a4 4 0 0 1-4-4v-8"/><circle cx="32" cy="27" r="10"/><path d="M17 50c3-9 27-9 30 0"/></svg>
-        <h2>Hasil muncul di sini</h2>
-        <p class="muted">Unggah foto lalu tekan Generate.</p>
+        <h2>Hasilnya muncul di sini</h2>
+        <p class="muted">Unggah foto, atur seperlunya, terus tekan Generate prompt.</p>
       </section>
       <section id="skeleton" class="panel" hidden aria-busy="true" aria-label="Sedang memuat hasil">
         <div class="sk title-sk"></div>
@@ -75,11 +106,15 @@
         <ul id="people" class="people"></ul>
         <div id="colors" class="swatches"></div>
         <textarea id="prompt" rows="14" aria-label="Prompt hasil"></textarea>
-        <button class="btn black wide" type="button" data-copy="prompt">Salin prompt</button>
+        <button class="btn dark wide" type="button" data-copy="prompt">Salin prompt</button>
         <p class="warn"><b>Penting:</b> <span id="attach"></span></p>
       </section>
     </div>
   </main>
+
+  <footer class="wrap">
+    <p><strong>aaby.</strong> Foto dianalisis oleh Google Gemini dan tidak disimpan aplikasi ini.</p>
+  </footer>
   <script src="common.js"></script>
   <script src="app.js"></script>
 </body>

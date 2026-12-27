@@ -3,71 +3,169 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#121212">
-  <title>Aaby Ai Tool · Prompt AI yang lebih mirip</title>
-  <meta name="description" content="Buat prompt AI yang menjaga kemiripan wajah, untuk satu orang atau lebih.">
+  <meta name="theme-color" content="#201e1f">
+  <title>Generate Prompt AI dari Foto Wajah | Aaby Ai Tool</title>
+  <meta name="description" content="Unggah foto wajah, maks 5 foto hingga 6 orang, tambahkan contoh desain, lalu salin prompt siap tempel untuk ChatGPT, Gemini, atau Midjourney.">
+  <link rel="canonical" href="https://aaby-aitool.vercel.app/">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:site_name" content="Aaby Ai Tool">
+  <meta property="og:title" content="Generate Prompt AI dari Foto Wajah | Aaby Ai Tool">
+  <meta property="og:description" content="Foto wajahmu dibaca detailnya, lalu diubah jadi prompt yang menjaga kemiripan. Bisa multi-wajah dan meniru contoh desain.">
+  <meta property="og:url" content="https://aaby-aitool.vercel.app/">
+  <meta property="og:image" content="https://aaby-aitool.vercel.app/og.svg">
+  <meta property="og:image:type" content="image/svg+xml">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Aaby Ai Tool, generate prompt AI dari foto wajah">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Generate Prompt AI dari Foto Wajah | Aaby Ai Tool">
+  <meta name="twitter:description" content="Foto wajahmu dibaca detailnya, lalu diubah jadi prompt yang menjaga kemiripan. Bisa multi-wajah dan meniru contoh desain.">
+  <meta name="twitter:image" content="https://aaby-aitool.vercel.app/og.svg">
+  <meta name="twitter:image:alt" content="Aaby Ai Tool, generate prompt AI dari foto wajah">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Aaby Ai Tool",
+        "url": "https://aaby-aitool.vercel.app/",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "id",
+        "description": "Generate prompt AI dari foto wajah untuk ChatGPT, Gemini, atau Midjourney, dengan deteksi multi-wajah maks 5 foto hingga 6 orang dan opsi meniru contoh desain.",
+        "image": "https://aaby-aitool.vercel.app/og.svg"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Kenapa promptnya harus ditempel bareng foto asli?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Teks saja tidak cukup buat meniru wajah. Prompt dari Aaby Ai Tool mencatat ciri tiap orang, tapi foto aslinya tetap perlu dilampirkan di aplikasi AI gambar supaya hasilnya mirip." }
+          },
+          {
+            "@type": "Question",
+            "name": "Berapa orang yang bisa dideteksi sekaligus?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Maksimal 5 foto dengan total hingga 6 orang. Tiap orang dicatat terpisah supaya cirinya tidak tertukar satu sama lain." }
+          },
+          {
+            "@type": "Question",
+            "name": "Foto saya disimpan di server?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Foto dianalisis oleh Google Gemini untuk menyusun prompt dan tidak disimpan oleh aplikasi ini." }
+          },
+          {
+            "@type": "Question",
+            "name": "Boleh pakai foto orang lain atau foto anak?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Hanya kalau semua orang di foto sudah mengizinkan. Untuk anak, yang mengunggah harus orang tua atau walinya." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
-  <header class="dark hero">
-    <div class="wrap nav">
-      <a class="brand" href="index.html">aaby<span>.</span></a>
-      <nav aria-label="Utama"><a href="index.html" aria-current="page">Beranda</a><a href="tool.html">Buat Prompt</a></nav>
-      <a class="btn ghost" href="tool.html">Mulai</a>
-    </div>
-    <div class="wrap hero-top">
-      <h1>Aaby Ai Tool,<br>prompt yang mirip</h1>
-      <div>
-        <p>Unggah foto satu orang atau lebih, tambahkan contoh desain, dan dapatkan satu prompt siap tempel.</p>
-        <div class="actions">
-          <a class="btn lime" href="tool.html">Buat Prompt</a>
-          <a class="round" href="#cara" aria-label="Lihat cara pakai">↓</a>
-        </div>
-      </div>
-    </div>
-    <div class="fan" aria-hidden="true">
-      <div class="tile t1"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 18V10a4 4 0 0 1 4-4h8M46 6h8a4 4 0 0 1 4 4v8M58 46v8a4 4 0 0 1-4 4h-8M18 58h-8a4 4 0 0 1-4-4v-8"/><circle cx="32" cy="27" r="10"/><path d="M17 50c3-9 27-9 30 0"/></svg><b>Wajah 2</b></div>
-      <div class="tile t2"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 18V10a4 4 0 0 1 4-4h8M46 6h8a4 4 0 0 1 4 4v8M58 46v8a4 4 0 0 1-4 4h-8M18 58h-8a4 4 0 0 1-4-4v-8"/><circle cx="32" cy="27" r="10"/><path d="M17 50c3-9 27-9 30 0"/></svg><b>Wajah 1</b></div>
-      <div class="tile t3"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="48" height="48" rx="8"/><circle cx="23" cy="23" r="5"/><path d="M8 46l15-13 11 10 9-8 13 12"/></svg><b>Desain</b></div>
-    </div>
-    <a class="badge" href="tool.html" aria-label="Mulai buat prompt">
-      <svg viewBox="0 0 120 120" aria-hidden="true"><path id="ring" d="M60 60m-42 0a42 42 0 1 1 84 0a42 42 0 1 1-84 0" fill="none"/><text><textPath href="#ring" textLength="262">MULAI SEKARANG • MULAI SEKARANG •</textPath></text></svg>
-      <span>▶</span>
-    </a>
+  <header class="wrap nav">
+    <a class="brand" href="index.html">aaby<span>.</span></a>
+    <nav aria-label="Utama"><a href="index.html" aria-current="page">Beranda</a><a href="tool.html">Buat Prompt</a></nav>
+    <a class="btn primary small" href="tool.html">Mulai</a>
   </header>
 
   <main>
-    <section class="wrap block two" data-no="01">
-      <div>
-        <p class="eyebrow">Fitur</p>
-        <h2>Fitur utama untuk hasil yang lebih mirip</h2>
-        <p class="muted">Setiap wajah dicatat terpisah agar AI tidak mencampur ciri satu orang dengan yang lain.</p>
-        <div class="actions"><a class="btn black" href="tool.html">Coba sekarang</a><a class="text" href="#cara">Cara pakai</a></div>
+    <section class="wrap hero">
+      <div class="hero-copy">
+        <h1>Generate prompt AI dari foto wajah, tetap mirip orang aslinya.</h1>
+        <p>Unggah foto satu orang atau rame-rame, tambahkan contoh desain kalau ada, terus salin satu prompt siap tempel. Gitu aja, nggak pakai ribet.</p>
+        <div class="actions">
+          <a class="btn primary" href="tool.html">Buat prompt sekarang</a>
+          <a class="text-link" href="#cara">Lihat cara pakai</a>
+        </div>
+        <p class="note">Maks 5 foto, hingga 6 orang. Buat ChatGPT, Gemini, atau Midjourney.</p>
       </div>
-      <div class="features">
-        <article><h3>Kunci Identitas</h3><i>◎</i><p>Bentuk wajah, mata, hidung, dan bibir mengikuti foto.</p></article>
-        <article class="on"><h3>Multi Wajah</h3><svg viewBox="0 0 120 40" aria-hidden="true"><path d="M4 32C20 32 22 10 38 12s18 22 34 18 16-24 30-22 10 14 14 16"/></svg><p>Deteksi 2 sampai 6 orang sekaligus.</p></article>
-        <article><h3>Tiru Desain</h3><i>✦</i><p>Komposisi, warna, dan cahaya dari gambar contoh.</p></article>
-        <article><h3>Siap Tempel</h3><i>♡</i><p>Untuk ChatGPT, Gemini, atau Midjourney.</p></article>
+
+      <div class="folder" role="img" aria-label="Ilustrasi folder biru berisi foto wajah yang diubah menjadi prompt teks">
+        <div class="folder-tab">folder prompt</div>
+        <div class="folder-body">
+          <div class="slot slot-foto">
+            <span class="tag tag-foto">foto kamu</span>
+            <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 18V10a4 4 0 0 1 4-4h8M46 6h8a4 4 0 0 1 4 4v8M58 46v8a4 4 0 0 1-4 4h-8M18 58h-8a4 4 0 0 1-4-4v-8"/><circle cx="32" cy="27" r="10"/><path d="M17 50c3-9 27-9 30 0"/></svg>
+            <small>wajah dibaca detailnya</small>
+          </div>
+          <div class="folder-arrow" aria-hidden="true">→</div>
+          <div class="slot slot-prompt">
+            <span class="tag tag-prompt">prompt jadi</span>
+            <p class="prompt-sample">“Keep the exact same face, same eyes, nose and lips as the reference photo…”</p>
+            <small>tinggal salin, tempel bareng fotonya</small>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section id="cara" class="wrap block" data-no="02">
-      <p class="eyebrow">Cara pakai</p>
-      <div class="two">
-        <h2>Tiga langkah saja</h2>
-        <p class="muted">Lampirkan juga foto asli saat memakai prompt. Teks saja tidak cukup untuk meniru wajah.</p>
+    <section class="wrap block">
+      <h2>Yang bikin hasilnya nggak asal mirip</h2>
+      <div class="features">
+        <article>
+          <h3>Ciri wajah dikunci</h3>
+          <p>Bentuk wajah, mata, hidung, dan bibir dicatat dari foto, bukan ditebak AI gambarnya.</p>
+        </article>
+        <article>
+          <h3>Multi-wajah, nggak ketuker</h3>
+          <p>Foto bareng 2 sampai 6 orang dideteksi satu-satu. Detail tiap orang ditulis terpisah.</p>
+        </article>
+        <article>
+          <h3>Bisa niruin desain</h3>
+          <p>Punya poster atau gaya foto incaran? Lampirkan contohnya, komposisi dan warnanya ikut dibaca.</p>
+        </article>
+        <article>
+          <h3>Satu prompt, langsung tempel</h3>
+          <p>Hasilnya disesuaikan buat ChatGPT, Gemini, atau Midjourney. Salin, tempel, generate.</p>
+        </article>
       </div>
+    </section>
+
+    <section id="cara" class="wrap block">
+      <h2>Cara pakainya tiga langkah</h2>
+      <p class="muted lead">Satu hal penting: pas memakai promptnya, lampirkan juga foto aslinya. Teks doang nggak cukup buat meniru wajah.</p>
       <ol class="steps">
-        <li><b>1</b><span>Unggah foto wajah, boleh foto bersama atau foto terpisah.</span></li>
-        <li><b>2</b><span>Tambahkan gambar desain kalau ingin meniru gayanya.</span></li>
-        <li class="on"><b>3</b><span>Salin prompt, tempel di AI gambar bersama fotonya.</span></li>
+        <li><b>1</b><div><h3>Unggah foto wajah</h3><p>Boleh foto sendiri, foto bersama, atau beberapa foto terpisah.</p></div></li>
+        <li><b>2</b><div><h3>Tambahkan contoh desain</h3><p>Opsional. Kalau diisi, gaya dan warnanya mengikuti gambar itu.</p></div></li>
+        <li><b>3</b><div><h3>Salin promptnya</h3><p>Tempel di AI gambar bareng foto aslinya, lalu generate seperti biasa.</p></div></li>
       </ol>
+      <div class="actions"><a class="btn dark" href="tool.html">Coba buat prompt</a></div>
+    </section>
+
+    <section class="wrap block faq">
+      <h2>Sering ditanyakan</h2>
+      <details>
+        <summary>Kenapa promptnya harus ditempel bareng foto asli?</summary>
+        <p>Teks saja tidak cukup buat meniru wajah. Prompt dari Aaby Ai Tool mencatat ciri tiap orang, tapi foto aslinya tetap perlu dilampirkan di aplikasi AI gambar supaya hasilnya mirip.</p>
+      </details>
+      <details>
+        <summary>Berapa orang yang bisa dideteksi sekaligus?</summary>
+        <p>Maksimal 5 foto dengan total hingga 6 orang. Tiap orang dicatat terpisah supaya cirinya tidak tertukar satu sama lain.</p>
+      </details>
+      <details>
+        <summary>Foto saya disimpan di server?</summary>
+        <p>Foto dianalisis oleh Google Gemini untuk menyusun prompt dan tidak disimpan oleh aplikasi ini.</p>
+      </details>
+      <details>
+        <summary>Boleh pakai foto orang lain atau foto anak?</summary>
+        <p>Hanya kalau semua orang di foto sudah mengizinkan. Untuk anak, yang mengunggah harus orang tua atau walinya.</p>
+      </details>
     </section>
   </main>
-  <footer class="wrap">Aaby Ai Tool · Foto dianalisis oleh Google Gemini dan tidak disimpan aplikasi ini.</footer>
+
+  <footer class="wrap">
+    <p><strong>aaby.</strong> Aaby Ai Tool, dibuat buat kreator yang pengin hasil AI-nya tetap mirip.</p>
+    <p>Foto dianalisis oleh Google Gemini dan tidak disimpan aplikasi ini.</p>
+  </footer>
 </body>
 </html>
