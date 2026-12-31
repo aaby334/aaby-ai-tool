@@ -22,7 +22,7 @@ Unggah file ini beserta `aaby-ai-tool.zip`, lalu tulis: "Lanjutkan proyek ini se
 - Opsi Flux/Stable Diffusion dan negative prompt dihapus (model itu bisa dijalankan sendiri tanpa filter konten).
 - Pengaman: izin semua orang; jika ada anak, pakaian asli dipertahankan dan pose romantis ditolak.
 - Nama, logo, dan isi dari referensi desain tidak disalin.
-- Halaman: index.html (beranda), tool.html (satu form: 1 foto style + 2 foto subjek = satu prompt). Foto pertama copy style/desain: teks persis, warna, latar, elemen, layout, tipografi, baju/kalung/aksesori/pose/detail tubuh/background, bukan wajahnya. Nama brand/logo ditulis teks biasa, logo mark tidak dibuat ulang. Foto subjek = identitas persis. Prompt hasil memerintahkan lampir urut di Gemini: foto style dulu, foto subjek kedua, wajah persis dari foto kedua.
+- Halaman: index.html (beranda), tool.html (satu form: 1 foto subjek + 2 foto style = satu prompt). Foto subjek = identitas persis. Foto kedua copy style/desain: teks persis, warna, latar, elemen, layout, tipografi, baju/kalung/aksesori/pose/detail tubuh/background, bukan wajahnya. Nama brand/logo ditulis teks biasa, logo mark tidak dibuat ulang. Prompt hasil memerintahkan lampir urut di Gemini: foto subjek dulu, foto style kedua, wajah persis dari foto pertama.
 - Teknologi: HTML/CSS/JS tanpa build; api/generate.js + api/_gemini.js; common.js, app.js.
 - Model: Google Gemini `gemini-3.8-flash` (ubah lewat GEMINI_MODEL). Env: GEMINI_API_KEY, APP_PASSWORD (opsional).
 - Desain ditiru gayanya saja (tanpa logo, merek, teks, atau wajah orang di contoh).
@@ -34,4 +34,4 @@ Unggah file ini beserta `aaby-ai-tool.zip`, lalu tulis: "Lanjutkan proyek ini se
 - [x] Rombak tampilan folder biru + SEO dasar (title/meta/canonical/OG/robots/sitemap/JSON-LD/FAQ) di-push ke main dan terverifikasi live (halaman, robots, sitemap, og.svg 200)
 - [ ] og.png 1200×630 sudah dibuat lokal tetapi belum ikut ter-push (snapshot GitHub Muse hanya file teks UTF-8); og:image sementara memakai og.svg. Unggah og.png lewat web GitHub lalu ganti og:image/twitter:image ke og.png bila mau pratinjau WhatsApp/Facebook tampil
 - [ ] Generate live tidak dites ulang pada rombak ini (hemat kuota Gemini); yang dites syntax JS + hook ID/class
-- [x] Urutan foto style (pertama) + foto subjek (kedua) diterapkan 31 Desember 2026; slot bernama "Foto subjek", bukan foto wajah
+- [x] Urutan foto subjek (pertama) + foto style (kedua) diterapkan 31 Desember 2026; slot bernama "Foto subjek", bukan foto wajah

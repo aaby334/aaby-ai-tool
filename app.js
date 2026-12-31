@@ -27,7 +27,7 @@ function crop(url, box) {
 $("buat").onsubmit = (e) => {
   e.preventDefault();
   const status = $("status");
-  if (!faces.length && !designs.length) return (status.textContent = "Unggah foto style atau foto subjek dulu.");
+  if (!faces.length && !designs.length) return (status.textContent = "Unggah foto subjek atau foto style dulu.");
   if (faces.length && !$("consent").checked) return (status.textContent = "Centang persetujuan foto dulu.");
   const sent = [...faces];
   const hasDesign = designs.length > 0;
@@ -52,13 +52,13 @@ $("buat").onsubmit = (e) => {
       return li;
     }));
     $("attach").textContent = n && hasDesign
-      ? "di Gemini (buat gambar), lampirkan 2 foto urut: 1) foto style, 2) foto subjek (wajahmu), lalu tempel prompt ini dan generate. Urutan jangan kebalik: foto pertama cuma style, wajah diambil persis dari foto kedua." +
-        (sent.length > 1 ? " Foto subjek berikutnya lampirkan sesudahnya dengan urutan yang sama." : "") +
+      ? "di Gemini (buat gambar), lampirkan foto urut: 1) foto subjek (wajahmu), 2) foto style, lalu tempel prompt ini dan generate. Urutan jangan kebalik: wajah diambil persis dari foto pertama, foto kedua cuma style." +
+        (sent.length > 1 ? " Semua foto subjek lampirkan dulu berurutan, foto style paling akhir." : "") +
         " Teks saja tidak bisa meniru wajah secara akurat." +
         (n > 1 ? " Untuk 2 orang atau lebih, periksa tiap wajah karena AI lebih mudah tertukar." : "")
       : n
         ? "lampirkan juga foto subjek aslinya saat memakai prompt ini. Teks saja tidak bisa meniru wajah secara akurat."
-        : "lampirkan foto style sebagai foto pertama saat memakai prompt ini. Wajah di foto itu tidak ditiru.";
+        : "lampirkan foto style-nya saat memakai prompt ini. Wajah di foto itu tidak ditiru.";
     $("colors").replaceChildren(...data.warna.map((hex) => {
       const b = document.createElement("button");
       b.type = "button";
