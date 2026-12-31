@@ -27,7 +27,7 @@ function crop(url, box) {
 $("buat").onsubmit = (e) => {
   e.preventDefault();
   const status = $("status");
-  if (!faces.length && !designs.length) return (status.textContent = "Unggah foto wajah atau gambar desain dulu.");
+  if (!faces.length && !designs.length) return (status.textContent = "Unggah foto style atau foto subjek dulu.");
   if (faces.length && !$("consent").checked) return (status.textContent = "Centang persetujuan foto dulu.");
   const sent = [...faces];
   const hasDesign = designs.length > 0;
@@ -46,16 +46,19 @@ $("buat").onsubmit = (e) => {
       const li = document.createElement("li");
       const text = document.createElement("span");
       const name = document.createElement("b");
-      name.textContent = `Orang ${i + 1} (foto ${p.foto}). `;
+      name.textContent = `Orang ${i + 1} (foto subjek ${p.foto}). `;
       text.append(name, p.ringkasan);
       li.append(p.box ? crop(sent[p.foto - 1], p.box) : document.createElement("i"), text);
       return li;
     }));
-    $("attach").textContent = n
-      ? (sent.length > 1 ? "lampirkan juga semua foto wajah dengan urutan yang sama" : "lampirkan juga foto aslinya") +
-        " saat memakai prompt ini. Teks saja tidak bisa meniru wajah secara akurat." +
+    $("attach").textContent = n && hasDesign
+      ? "di Gemini (buat gambar), lampirkan 2 foto urut: 1) foto style, 2) foto subjek (wajahmu), lalu tempel prompt ini dan generate. Urutan jangan kebalik: foto pertama cuma style, wajah diambil persis dari foto kedua." +
+        (sent.length > 1 ? " Foto subjek berikutnya lampirkan sesudahnya dengan urutan yang sama." : "") +
+        " Teks saja tidak bisa meniru wajah secara akurat." +
         (n > 1 ? " Untuk 2 orang atau lebih, periksa tiap wajah karena AI lebih mudah tertukar." : "")
-      : "kemiripan desain lebih tinggi jika gambar contohnya juga kamu lampirkan sebagai referensi gaya.";
+      : n
+        ? "lampirkan juga foto subjek aslinya saat memakai prompt ini. Teks saja tidak bisa meniru wajah secara akurat."
+        : "lampirkan foto style sebagai foto pertama saat memakai prompt ini. Wajah di foto itu tidak ditiru.";
     $("colors").replaceChildren(...data.warna.map((hex) => {
       const b = document.createElement("button");
       b.type = "button";

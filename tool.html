@@ -4,26 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#201e1f">
-  <title>Buat Prompt AI dari Foto Wajah | Aaby Ai Tool</title>
-  <meta name="description" content="Unggah foto wajah atau contoh desain, atur gaya dan rasio, lalu generate prompt AI siap tempel untuk ChatGPT, Gemini, atau Midjourney.">
+  <title>Copy Style Foto, Wajah Tetap Persis | Aaby Ai Tool</title>
+  <meta name="description" content="Foto pertama copy style baju, kalung, pose, dan background. Foto subjek menjaga wajah tetap persis. Generate prompt siap tempel untuk Gemini, ChatGPT, atau Midjourney.">
   <link rel="canonical" href="https://aaby-aitool.vercel.app/tool.html">
   <meta name="robots" content="index, follow">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="id_ID">
   <meta property="og:site_name" content="Aaby Ai Tool">
-  <meta property="og:title" content="Buat Prompt AI dari Foto Wajah | Aaby Ai Tool">
-  <meta property="og:description" content="Unggah foto wajah atau contoh desain, lalu generate prompt siap tempel. Maks 5 foto, hingga 6 orang.">
+  <meta property="og:title" content="Copy Style Foto, Wajah Tetap Persis | Aaby Ai Tool">
+  <meta property="og:description" content="Foto style ditiru bajunya, foto subjek wajahnya tetap persis. Maks 5 foto subjek, hingga 6 orang.">
   <meta property="og:url" content="https://aaby-aitool.vercel.app/tool.html">
   <meta property="og:image" content="https://aaby-aitool.vercel.app/og.svg">
   <meta property="og:image:type" content="image/svg+xml">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Aaby Ai Tool, generate prompt AI dari foto wajah">
+  <meta property="og:image:alt" content="Aaby Ai Tool, copy style foto dengan wajah subjek tetap persis">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Buat Prompt AI dari Foto Wajah | Aaby Ai Tool">
-  <meta name="twitter:description" content="Unggah foto wajah atau contoh desain, lalu generate prompt siap tempel. Maks 5 foto, hingga 6 orang.">
+  <meta name="twitter:title" content="Copy Style Foto, Wajah Tetap Persis | Aaby Ai Tool">
+  <meta name="twitter:description" content="Foto style/desain ditiru, foto subjek wajahnya tetap persis. Maks 5 foto subjek, hingga 6 orang.">
   <meta name="twitter:image" content="https://aaby-aitool.vercel.app/og.svg">
-  <meta name="twitter:image:alt" content="Aaby Ai Tool, generate prompt AI dari foto wajah">
+  <meta name="twitter:image:alt" content="Aaby Ai Tool, copy style/desain dengan wajah subjek tetap persis">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,7 +38,7 @@
     "applicationCategory": "DesignApplication",
     "operatingSystem": "Web",
     "inLanguage": "id",
-    "description": "Buat prompt AI dari foto wajah atau contoh desain untuk ChatGPT, Gemini, atau Midjourney.",
+    "description": "Foto pertama copy style, foto subjek menjaga wajah tetap persis, untuk Gemini, ChatGPT, atau Midjourney.",
     "image": "https://aaby-aitool.vercel.app/og.svg"
   }
   </script>
@@ -51,27 +51,27 @@
   </header>
 
   <div class="wrap page-title">
-    <h1>Buat prompt dari foto wajahmu</h1>
-    <p>Foto wajah, contoh desain, atau dua-duanya sekalian. Hasilnya satu prompt siap salin.</p>
+    <h1>Copy style-nya, wajahmu tetap persis</h1>
+    <p>Foto pertama buat style: baju, kalung, pose, background. Foto subjek buat wajahmu. Hasilnya satu prompt siap salin.</p>
   </div>
 
   <main class="wrap workspace">
     <form id="buat" novalidate>
       <section class="panel">
-        <h2><i>1</i> Foto wajah</h2>
-        <label id="drop" class="drop">
-            <input id="file" type="file" accept="image/jpeg,image/png,image/webp" multiple>
-            <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 18V10a4 4 0 0 1 4-4h8M46 6h8a4 4 0 0 1 4 4v8M58 46v8a4 4 0 0 1-4 4h-8M18 58h-8a4 4 0 0 1-4-4v-8"/><circle cx="32" cy="27" r="10"/><path d="M17 50c3-9 27-9 30 0"/></svg><strong>Pilih atau seret foto ke sini</strong><small>Maks. 5 foto, hingga 6 orang. JPG, PNG, atau WEBP.</small>
-          </label>
-        <div id="thumbs" class="thumbs"></div>
-      </section>
-      <section class="panel">
-        <h2><i>2</i> Contoh desain <em>opsional</em></h2>
+        <h2><i>1</i> Foto style / contoh desain</h2>
         <label id="designDrop" class="drop">
             <input id="designFile" type="file" accept="image/jpeg,image/png,image/webp">
-            <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="48" height="48" rx="8"/><circle cx="23" cy="23" r="5"/><path d="M8 46l15-13 11 10 9-8 13 12"/></svg><strong>Pilih atau seret gambar ke sini</strong><small>Poster, gaya foto, atau desain yang mau ditiru.</small>
+            <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="48" height="48" rx="8"/><circle cx="23" cy="23" r="5"/><path d="M8 46l15-13 11 10 9-8 13 12"/></svg><strong>Pilih atau seret foto style ke sini</strong><small>Teks, warna, latar, elemen, layout, tipografi, baju, kalung, dan pose ditiru. Wajah di foto ini tidak ditiru.</small>
           </label>
         <div id="designThumbs" class="thumbs"></div>
+      </section>
+      <section class="panel">
+        <h2><i>2</i> Foto subjek</h2>
+        <label id="drop" class="drop">
+            <input id="file" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+            <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 18V10a4 4 0 0 1 4-4h8M46 6h8a4 4 0 0 1 4 4v8M58 46v8a4 4 0 0 1-4 4h-8M18 58h-8a4 4 0 0 1-4-4v-8"/><circle cx="32" cy="27" r="10"/><path d="M17 50c3-9 27-9 30 0"/></svg><strong>Pilih atau seret foto subjek ke sini</strong><small>Wajahmu diambil persis dari foto ini. Maks. 5 foto, hingga 6 orang. JPG, PNG, atau WEBP.</small>
+          </label>
+        <div id="thumbs" class="thumbs"></div>
       </section>
       <section class="panel">
         <h2><i>3</i> Pengaturan</h2>
@@ -80,7 +80,7 @@
         <fieldset><legend>Rasio</legend><div class="chips"><label><input type="radio" name="ratio" value="4:5" checked><span>4:5</span></label><label><input type="radio" name="ratio" value="1:1"><span>1:1</span></label><label><input type="radio" name="ratio" value="3:4"><span>3:4</span></label><label><input type="radio" name="ratio" value="9:16"><span>9:16</span></label><label><input type="radio" name="ratio" value="16:9"><span>16:9</span></label></div></fieldset>
         <label class="field">Catatan tambahan (opsional)<input id="notes" maxlength="200" placeholder="mis. latar pantai, senyum tipis"></label>
         <label id="passBox" class="field" hidden>Kata sandi aplikasi<input id="pass" type="password" autocomplete="current-password"></label>
-        <label class="check"><input id="consent" type="checkbox"> Ini foto saya, atau semua orang di foto sudah mengizinkan (untuk anak, saya orang tua/walinya).</label>
+        <label class="check"><input id="consent" type="checkbox"> Foto subjek ini foto saya, atau semua orang di foto sudah mengizinkan (untuk anak, saya orang tua/walinya).</label>
       </section>
       <div class="dock">
         <p id="status" role="status"></p>
@@ -92,7 +92,7 @@
       <section id="empty" class="panel empty">
         <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 18V10a4 4 0 0 1 4-4h8M46 6h8a4 4 0 0 1 4 4v8M58 46v8a4 4 0 0 1-4 4h-8M18 58h-8a4 4 0 0 1-4-4v-8"/><circle cx="32" cy="27" r="10"/><path d="M17 50c3-9 27-9 30 0"/></svg>
         <h2>Hasilnya muncul di sini</h2>
-        <p class="muted">Unggah foto, atur seperlunya, terus tekan Generate prompt.</p>
+        <p class="muted">Unggah foto style dan foto subjek, terus tekan Generate prompt.</p>
       </section>
       <section id="skeleton" class="panel" hidden aria-busy="true" aria-label="Sedang memuat hasil">
         <div class="sk title-sk"></div>
